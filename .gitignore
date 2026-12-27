@@ -1,0 +1,7 @@
+# the APK signing key never goes into the repository
+signing/
+*.pem
+# build and test outputs that are not served
+dist/
+tools/out/
+__pycache__/
