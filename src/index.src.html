@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>豆单冲煮</title>
-<meta name="claude:search" content="A Chinese-language coffee brewing companion for phones, in a quiet off-white, pale-blue and kraft look with spaced capital bean names and typewritten tasting notes. It lists Blue Bottle whole beans, each pictured as a plain drawn coffee bag whose three coloured lines stand for its tasting notes, with a short introduction retold from the roaster's product page, and gives each a recipe for a Breville 870 with a Niche Zero grinder or for a V60. A full-screen brew timer guides each shot or pour, and taste feedback moves the grind setting for the next cup.">
+<meta name="claude:search" content="A Chinese-language coffee brewing companion for phones, in a quiet off-white, pale-blue and kraft look with spaced capital bean names and typewritten tasting notes. It lists Blue Bottle whole beans, each pictured as a plain drawn coffee bag whose three coloured lines stand for its tasting notes, with a short introduction retold from the roaster's product page, and gives each a recipe for a Breville 870 with a Niche Zero grinder, for a V60, or for a stovetop moka pot. A full-screen brew timer guides each shot, pour or pot, and taste feedback moves the grind setting for the next cup.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 @font-face{font-family:"HG";src:url(data:font/woff2;base64,@@SANS@@) format("woff2");font-weight:100 900;font-display:block}
@@ -32,6 +32,7 @@ main{max-width:560px;margin:0 auto}
 .seg{display:flex;flex:none;padding:3px;border-radius:999px;background:var(--ink)}
 .seg button{height:38px;padding:0 16px;border-radius:999px;color:var(--paper);text-align:center;white-space:nowrap;font-size:14px;letter-spacing:.1em}
 .seg button[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+.seg.tri button{padding:0 12px;letter-spacing:.06em}
 .go{display:block;width:100%;min-height:56px;padding:0 16px;background:var(--ink);color:var(--paper);text-align:center;font-size:15px;letter-spacing:.2em}
 .tag{display:inline-block;padding:1px 8px;border:1px solid currentColor;font-size:13px;line-height:1.5;letter-spacing:.06em}
 .bar{display:flex;justify-content:space-between;align-items:center;min-height:64px;padding:10px 20px}
@@ -153,6 +154,7 @@ main{max-width:560px;margin:0 auto}
 /* forms */
 .form{display:grid;gap:24px;padding:4px 20px 36px}
 .form h1{font-size:22px;line-height:1.35;font-weight:500;letter-spacing:.12em}
+.form h2{margin-top:8px;font-size:17px;line-height:1.4;font-weight:500;letter-spacing:.12em}
 .fld{display:grid;gap:8px}
 .fld>span{font-size:13px;line-height:1.4;letter-spacing:.06em;color:var(--mute)}
 .fld input{width:100%;height:52px;padding:0 14px;border:1px solid var(--ink);border-radius:0;background:var(--card);color:inherit;font:inherit}
@@ -185,12 +187,21 @@ main{max-width:560px;margin:0 auto}
 <main id="set" hidden>
  <div class="bar"><button class="back" data-back>返回</button></div>
  <div class="form">
-  <h1>校准这台 Niche</h1>
+  <h1>校准 Niche 和摩卡壶</h1>
   <p>每台 Niche 的刻度会差几格。先用一支熟悉的中烘豆调到好喝，把那时的刻度填在这里，其他豆子会跟着平移。改动会立即保存。</p>
   <div>
    <div class="adj"><span>意式基准<small>Niche 官方给的范围是 10 到 20，默认 15</small></span><div class="stp"><button type="button" data-b="esp" data-s="-0.5" aria-label="意式基准减半格">−</button><b id="s-esp"></b><button type="button" data-b="esp" data-s="0.5" aria-label="意式基准加半格">+</button></div></div>
    <div class="adj"><span>V60 基准<small>各家说法差很多，常见 30 到 55，默认 40。以 2:30 到 3:30 滴完为准</small></span><div class="stp"><button type="button" data-b="v60" data-s="-1" aria-label="V60 基准减一格">−</button><b id="s-v60"></b><button type="button" data-b="v60" data-s="1" aria-label="V60 基准加一格">+</button></div></div>
+   <div class="adj"><span>摩卡壶基准<small>Niche 官方给的范围是 20 到 30，默认 25</small></span><div class="stp"><button type="button" data-b="moka" data-s="-1" aria-label="摩卡壶基准减一格">−</button><b id="s-moka"></b><button type="button" data-b="moka" data-s="1" aria-label="摩卡壶基准加一格">+</button></div></div>
   </div>
+  <h2>这只摩卡壶</h2>
+  <p>默认按 3 杯份的壶算。用秤量一次自己的壶，把数字改成实际的，每支豆子的摩卡壶参数会跟着变。</p>
+  <div>
+   <div class="adj"><span>粉槽装平<small>中烘豆装满抹平、不压实的克数。3 杯份的壶一般 15 到 17 g</small></span><div class="stp"><button type="button" data-p="dose" data-s="-1" aria-label="粉槽容量减一克">−</button><b id="s-pd"></b><button type="button" data-p="dose" data-s="1" aria-label="粉槽容量加一克">+</button></div></div>
+   <div class="adj"><span>水加到阀下沿<small>加到泄压阀下沿时的克数。3 杯份的壶一般在 150 g 上下</small></span><div class="stp"><button type="button" data-p="water" data-s="-5" aria-label="水量减五克">−</button><b id="s-pw"></b><button type="button" data-p="water" data-s="5" aria-label="水量加五克">+</button></div></div>
+  </div>
+  <p>新壶先用清水洗，不要用洗洁精。Bialetti 的说明书要求头三壶咖啡倒掉不喝，Blue Bottle 也建议先煮两壶再喝。</p>
+  <p>每次都要守住两条：水不能没过泄压阀，粉不能压实。说明书还要求煮的时候合着盖子，掀开看的话火一定要小。</p>
  </div>
 </main>
 
@@ -206,25 +217,25 @@ const HUE=[['bittersweet','#3a2620'],['dark chocolate','#46291f'],['milk chocola
 const SPARE=['#b98450','#c03a5c','#e2a93a','#6f335a','#9ec08a','#4a5596','#e8892f','#a79acf'];
 // er: espresso ratio, vr: V60 ratio, oe/ov: ratio printed on the official product page
 const B=[
-['hayes','Hayes Valley Espresso','',['Baking Chocolate','Orange Zest','Brown Sugar'],'烘焙巧克力、橙皮、红糖','dark','esp',1.1,13,'hayes-valley-espresso','e',{own:1,oe:'1:1',tip:'官方按短萃 ristretto 设计。直接喝是橙皮巧克力，加奶做卡布奇诺也压得住。',about:"Blue Bottle 全球门店的当家意式，店里所有浓缩饮品都用它打底。名字取自旧金山的 Hayes Valley 街区，他们的第一家实体店就在那里。用的是美洲的有机水洗豆，慢火烘到接近最深，想做出的味道像裹了巧克力的橙皮：稠、甜，带一点亮。官方定位是单喝和做拿铁都合适。"}],
-['wblend','Winter Blend','',['Dark Chocolate','Molasses','Blackberry'],'黑巧克力、糖蜜、黑莓','medium','v60',2,13,'winter-blend','w',{own:1,ov:'1:13',tip:'官方比例 1:13，偏浓。黑喝果味清楚，兑热牛奶做欧蕾也行。',about:"冬季限定，10 盎司一袋。一支拉丁美洲豆配上今年的冬季单品，也就是埃塞俄比亚 Hambela METAD 日晒。日晒的那部分按三个烘焙度分别烘好再混在一起，所以一杯里既有黑莓和果酱的亮，也有苦甜巧克力和糖蜜的底。官方说黑喝、做欧蕾都行，比例给的是 1:13。"}],
-['elsal','El Salvador','Finca Tanzania Natural',['Brown Butter','Maple Syrup','Dried Plum'],'焦化黄油、枫糖、李子干','medium','v60',2.2,16,'','s',{own:1,full:'Aida Batlle Finca Tanzania Natural',tip:'日晒豆。官网已经没有这支的页面，袋子上也没写烘焙度，这里按中烘算。粉床容易堵，注水轻一点。',about:"Aida Batlle 是萨尔瓦多 Santa Ana 的第五代咖啡农。她 2002 年回到家族庄园种咖啡，第二年就凭 Finca Kilimanjaro 拿下萨尔瓦多 Cup of Excellence 冠军。Finca Tanzania 是她个人名下的庄园。名字里的 Natural 指日晒：咖啡果整颗晒干再脱壳，甜感和果味通常更重。",from:"官网现在没有这支的页面，袋子上只印了名字和风味。以上来自 Blue Bottle 博客对 Aida Batlle 的两篇介绍和维基百科。"}],
-['relam','Guatemala','Antigua Relámpago',['Brown Sugar','Orange Zest','Jasmine'],'红糖、橙皮、茉莉','medium','v60',2.2,16,'','s',{own:1,tip:'茉莉香靠手冲最清楚。官网在售列表里没有这支，袋子上也没写烘焙度，这里按中烘算。',about:"Finca Relámpago 在危地马拉 Antigua 产区，Agua 火山的半山腰，海拔约 1600 米，只有 2 公顷，以波旁种为主。庄园 2024 年转给了 Los Volcanes Coffee，由 Josué Morales 的团队管理，Blue Bottle 的 Guatemala Vandaluz 也出自这个团队。Relámpago 是西班牙语的“闪电”。",from:"官网现在没有这支的页面，袋子上只印了名字和风味。以上来自另一家烘焙商 Partners Coffee 对同一座庄园的介绍；他们那一批是水洗，这一袋的处理法袋子上没写。"}],
-['wesp','Winter Espresso','',['Dark Chocolate','Dried Raspberry','Salted Toffee'],'黑巧克力、覆盆子干、咸太妃','dark','esp',1.1,13,'winter-espresso','w',{oe:'1:1',tip:'Hayes Valley 的底子加了埃塞俄比亚日晒豆，多一层果味。',about:"冬季限定，10 盎司一袋。官方把它形容成换上节日装的 Hayes Valley：配方从 Hayes Valley 出发，再拼入今年的冬季单品（埃塞俄比亚 Hambela METAD 日晒），在黑巧克力的底子上多出覆盆子干和咸太妃的味道。深烘，按短萃 1:1 设计。"}],
-['17ft','17ft Ceiling Espresso','',['Caramel','Almond','Dried Cherry'],'焦糖、杏仁、樱桃干','dark','esp',1.1,13,'17ft-ceiling','e',{oe:'1:1',tip:'含罗布斯塔，几乎没有酸，油脂很厚。',about:"名字取自 Mint Plaza 老店的挑高天花板。照着传统意大利浓缩的路子做：拉丁美洲和东非的豆子，再加一点有机罗布斯塔，换来厚实的底子和很多油脂，几乎没有酸。创始人 James Freeman 说，当年那家店的出品很复杂，所以他想要一支讨喜、好做、打出来好看的意式。有机认证，官方比例 1:1。"}],
-['dandy','Dandy Espresso','',['Zesty','Eloquent','Refreshing'],'','medium','esp',2,13,'dandy-espresso','e',{oe:'1:2',hue:['Citrus','Toffee','Brown Sugar'],tip:'袋子上印的是三个形容词。官网介绍说它有柑橘的明亮，底子是太妃糖和红糖。官方按长萃 1:2 设计，做成短萃酸会很尖。',about:"最早只在洛杉矶的门店供应，灵感就是那边常年的阳光。用拉丁美洲的水洗豆，中烘，柑橘的亮衬在太妃糖和红糖的甜上，不太深也不太亮。它在洛杉矶门店是按长萃做的，官方比例 1:2，为的是把清晰度和产地风味放在烘焙味前面。"}],
-['opa','Opascope Espresso','',['Juicy','Vibrant','Clean'],'','light','esp',1.1,13,'opascope','e',{oe:'1:1',hue:['Apricot','Lemon Zest','Peach'],tip:'袋子上印的是三个形容词。官网介绍说它有杏、柠檬皮和桃子的味道。官方也写 1:1，但浅烘在 870 上做短萃容易酸，第一杯尖酸的话换成长萃。',about:"最早只在湾区卖，由奥克兰烘焙厂的一个小团队做出来。opascope 是一种放大精细画作的老工具，取这个名字是想把细小的风味放大给人喝到。浅烘，气泡感和热带水果，官方提到杏、柠檬皮和桃子，跟他们偏巧克力的几支意式正好相反。官方比例仍是短萃 1:1。"}],
-['wso','Ethiopia','Hambela METAD Natural',['Blueberry Jam','Honey','Lavender'],'蓝莓酱、蜂蜜、薰衣草','light','v60',2.5,16,'winter-single-origin','s',{ov:'22 g 配 350 g',tip:'今年的 Winter Single Origin。浅烘日晒，花香和莓果靠手冲最清楚。',about:"今年的冬季单品，10 盎司一袋：埃塞俄比亚 Hambela 产区，生产者 METAD，原生种，日晒。Blue Bottle 从 2014 年起向 METAD 采购，官方称这家家族企业很早就在做可追溯。烘得很浅，除了蓝莓酱、蜂蜜和薰衣草，还有核果和像茶一样的清爽。今年 Winter Blend 和 Winter Espresso 里的果味就来自它。"}],
-['yemen','Yemen','Al-Ofairi XI Kent Alchemy',['Macerated Cherries','Jasmine','Dark Chocolate'],'酒渍樱桃、茉莉、黑巧克力','light','v60',2.5,16.7,'yemen-al-ofairi-xi-kent-alchemy','s',{ov:'21 g 配 350 g',tip:'100 克卖 90 美元，先别拿来试意式。',about:"“Exceedingly Rare”系列的一支，100 克卖 90 美元。来自也门西部 Dhamar 高地 Bani Ofair 的小农，梯田海拔 1900 到 2100 米。品种是 Kent：1920 年代在印度被发现，祖上是 17 世纪末从也门带到印度的波旁。处理法是合作方 Qima Coffee 的“Alchemy”厌氧日晒：两次预发酵，再在高架床上慢慢晒大约 25 天。"}],
-['three','Three Africas','',['Golden Raisin','Winey Blueberry','Lemon Zest'],'金葡萄干、酒香蓝莓、柠檬皮','medium','v60',2,13,'three-africas','b',{ov:'1:13',tip:'果味拼配，手冲优先。做意式按 1:2 也不错。',about:"给喜欢单品的人做的拼配：两支埃塞俄比亚（一支水洗、一支日晒）加一支中非豆，今年的中非部分来自卢旺达四个有机认证的水洗站。当初是为了和 Bella Donovan、Giant Steps 互补而做，烘到醇厚度够圆，又留得住莓果和柑橘。创始人 James Freeman 把它比作三个音一样响的三和弦。有机认证，做冷萃也好。"}],
-['bella','Bella Donovan','',['Raspberry','Chocolate','Molasses'],'覆盆子、巧克力、糖蜜','dark','v60',1.8,13,'bella-donovan','b',{ov:'1:13',tip:'厚一点的日常手冲，加奶也稳。',about:"Blue Bottle 对经典 Moka-Java 的演绎。官网说 Moka-Java 是世界上第一款商业拼配：也门摩卡港带酒香的豆子，配上更有土味的爪哇豆。Bella Donovan 用一支日晒埃塞俄比亚在厚重的底子上添一点果味，深烘，巧克力打底、莓果酱提亮。有机认证，官方说它用滴滤机或加很多奶都撑得住。"}],
-['giant','Giant Steps','',['Cocoa','Toasted Marshmallow','Graham Cracker'],'可可、烤棉花糖、全麦饼干','dark','v60',1.6,13,'giant-steps','b',{ov:'1:13',tip:'深、厚、低酸。水温别高，不然发苦。',about:"有机认证的深烘拼配，为想要浓郁、能配奶的人做的。烘得深，把巧克力的底子带出来，醇厚度高，加奶加奶油都压得住。名字来自 John Coltrane 的专辑《Giant Steps》。官方最推荐的喝法是法压加奶。"}],
-['kissa','Tokyo Kissa','',['Bittersweet Cocoa','Toasted Marshmallow','Vanilla'],'苦甜可可、烤棉花糖、香草','dark','v60',1.5,10,'tokyo-kissa','b',{x:1,vw:250,vt:82,ov:'1:10',rl:'喫茶店深烘',tip:'官方给了它一套专门的手冲参数：水温 82°C、比例 1:10，为的是不苦不涩。Niche 刻度比其他深烘再粗一格。',about:"Blue Bottle 最深的一支拼配，10 盎司一袋，页面上的烘焙度单独写作 Kissaten Roast。灵感是日本老式喫茶店的深烘：讲究选豆、自家烘焙、慢慢滤。用有机拉丁美洲豆加一支水洗埃塞俄比亚。官方特意把水温从 205°F 降到 180°F（约 82°C）、比例改成 1:10，为的是去掉苦和涩，冲出厚而顺的一杯。"}],
-['decaf','Night Light Decaf','',['Crème Brûlée','Vanilla','Key Lime'],'焦糖布丁、香草、青柠','medium','esp',1.1,13,'night-light-decaf','b',{d:1,oe:'1:1',vtip:'官方说它从意式到法压都能做，手冲时粉量给足会更甜更圆。',tip:'官网把它定位成门店的低因意式，按短萃 1:1 设计。低因豆出液通常偏快，所以刻度比同类细一格。',about:"Blue Bottle 门店里低因浓缩饮品的基底。有机认证，用不加化学溶剂的水处理法脱咖啡因。口感偏奶油、麦芽甜，没有尖锐的地方。官方说从意式到法压都能做，粉量给多一点会更甜更圆，做成意式配蒸奶很合适。"}],
-['guat','Guatemala','Antigua Vandaluz',['Brown Sugar','Plum','Rose'],'红糖、李子、玫瑰','medium','v60',2.2,16,'guatemala-antigua-josue-morales','s',{ov:'22 g 配 350 g',tip:'中烘单品，手冲甜感好，也适合当单品意式。',about:"危地马拉 Antigua 产区 Vandaluz 庄园的水洗批次，长在 Agua 火山的低坡上，品种是波旁、卡杜拉和卡杜艾。生产者 Josué Morales 和他在 Los Volcanes 的团队从 2012 年起就是 Blue Bottle 的伙伴，在当地带头做有机种植，还办堆肥项目和农法课程帮助周边小农。中烘，红糖和李子的甜，尾巴带一点花香。"}],
-['play','Playlist','',['Hazelnut','Orange Peel','Brown Sugar'],'榛子、橙皮、红糖','light','v60',2.3,13,'playlist','b',{ov:'1:13',tip:'浅烘里比较甜、比较稳的一支。',about:"名字指的是当年用双卡录音机一首首录出来的混音带。两支水洗豆单独喝都很张扬，拼在一起反而温和、甜，带一点亮和一点果味。James Freeman 的说法是：单品是第一小提琴，Playlist 是第二小提琴。浅烘。"}],
-['beta','Beta Blend','',['Candied Orange','Milk Chocolate','White Peach'],'糖渍橙、牛奶巧克力、白桃','light','v60',2.3,13,'beta-blend','b',{ov:'1:13',tip:'想要桃子和橙子的香气，就用热一点的水。',about:"一支试出来的拼配：不是先定好味道再找豆子，而是把量太少没法单独卖、又舍不得放过的当季单品拼在一起，再反复调整烘焙。所以它比其他拼配轻、透，带花香。官方说手冲是焦糖甜，冷萃是核果的亮。浅烘。"}],
-['viet','Vietnam','Quang Tri 96B Excelsa',['Lychee','Papaya','Stevia'],'荔枝、木瓜、甜叶菊','light','v60',2.5,16.7,'vietnam-excelsa','s',{out:1,ov:'21 g 配 350 g',full:'Quang Tri 96B Excelsa Natural',tip:'官网已售罄。Excelsa 种，跟阿拉比卡不一样，第一杯先少做一点。',about:"“Exceedingly Rare”系列，100 克装，官网目前售罄。它不是阿拉比卡，而是 Excelsa 种，产量不到全球咖啡的 1%。产自越南广治省，海拔约 600 米；这些大树长在围篱边或零散成片，不在咖啡园里，当地叫 cà phê mít（菠萝蜜咖啡）。生产者 96B 是胡志明市的烘焙商，2017 年起专攻这个树种。这一批做了 120 小时厌氧发酵，再慢晒 30 天。"}]
+['hayes','Hayes Valley Espresso','',['Baking Chocolate','Orange Zest','Brown Sugar'],'烘焙巧克力、橙皮、红糖','dark','esp',1.1,13,'hayes-valley-espresso','e',{mk:2,mtip:'深烘意式拼配，做摩卡壶最省心，厚、苦甜。直接喝一小杯，或者兑等量热牛奶。',own:1,oe:'1:1',tip:'官方按短萃 ristretto 设计。直接喝是橙皮巧克力，加奶做卡布奇诺也压得住。',about:"Blue Bottle 全球门店的当家意式，店里所有浓缩饮品都用它打底。名字取自旧金山的 Hayes Valley 街区，他们的第一家实体店就在那里。用的是美洲的有机水洗豆，慢火烘到接近最深，想做出的味道像裹了巧克力的橙皮：稠、甜，带一点亮。官方定位是单喝和做拿铁都合适。"}],
+['wblend','Winter Blend','',['Dark Chocolate','Molasses','Blackberry'],'黑巧克力、糖蜜、黑莓','medium','v60',2,13,'winter-blend','w',{mk:2,mtip:'黑巧克力和糖蜜的底子适合摩卡壶，莓果味会比手冲弱一些。兑热牛奶也合适。',own:1,ov:'1:13',tip:'官方比例 1:13，偏浓。黑喝果味清楚，兑热牛奶做欧蕾也行。',about:"冬季限定，10 盎司一袋。一支拉丁美洲豆配上今年的冬季单品，也就是埃塞俄比亚 Hambela METAD 日晒。日晒的那部分按三个烘焙度分别烘好再混在一起，所以一杯里既有黑莓和果酱的亮，也有苦甜巧克力和糖蜜的底。官方说黑喝、做欧蕾都行，比例给的是 1:13。"}],
+['elsal','El Salvador','Finca Tanzania Natural',['Brown Butter','Maple Syrup','Dried Plum'],'焦化黄油、枫糖、李子干','medium','v60',2.2,16,'','s',{mk:1,mtip:'中烘日晒豆。摩卡壶做出来比手冲浓得多，兑一点热水喝；想要清楚的层次还是手冲。',own:1,full:'Aida Batlle Finca Tanzania Natural',tip:'日晒豆。官网已经没有这支的页面，袋子上也没写烘焙度，这里按中烘算。粉床容易堵，注水轻一点。',about:"Aida Batlle 是萨尔瓦多 Santa Ana 的第五代咖啡农。她 2002 年回到家族庄园种咖啡，第二年就凭 Finca Kilimanjaro 拿下萨尔瓦多 Cup of Excellence 冠军。Finca Tanzania 是她个人名下的庄园。名字里的 Natural 指日晒：咖啡果整颗晒干再脱壳，甜感和果味通常更重。",from:"官网现在没有这支的页面，袋子上只印了名字和风味。以上来自 Blue Bottle 博客对 Aida Batlle 的两篇介绍和维基百科。"}],
+['relam','Guatemala','Antigua Relámpago',['Brown Sugar','Orange Zest','Jasmine'],'红糖、橙皮、茉莉','medium','v60',2.2,16,'','s',{mk:1,mtip:'茉莉这类花香在摩卡壶里不容易喝出来，剩下的主要是红糖和橙皮。能做，但这支更值得手冲。',own:1,tip:'茉莉香靠手冲最清楚。官网在售列表里没有这支，袋子上也没写烘焙度，这里按中烘算。',about:"Finca Relámpago 在危地马拉 Antigua 产区，Agua 火山的半山腰，海拔约 1600 米，只有 2 公顷，以波旁种为主。庄园 2024 年转给了 Los Volcanes Coffee，由 Josué Morales 的团队管理，Blue Bottle 的 Guatemala Vandaluz 也出自这个团队。Relámpago 是西班牙语的“闪电”。",from:"官网现在没有这支的页面，袋子上只印了名字和风味。以上来自另一家烘焙商 Partners Coffee 对同一座庄园的介绍；他们那一批是水洗，这一袋的处理法袋子上没写。"}],
+['wesp','Winter Espresso','',['Dark Chocolate','Dried Raspberry','Salted Toffee'],'黑巧克力、覆盆子干、咸太妃','dark','esp',1.1,13,'winter-espresso','w',{mk:2,mtip:'和 Hayes Valley 一个路数，多一层果味。做摩卡壶合适，加奶也压得住。',oe:'1:1',tip:'Hayes Valley 的底子加了埃塞俄比亚日晒豆，多一层果味。',about:"冬季限定，10 盎司一袋。官方把它形容成换上节日装的 Hayes Valley：配方从 Hayes Valley 出发，再拼入今年的冬季单品（埃塞俄比亚 Hambela METAD 日晒），在黑巧克力的底子上多出覆盆子干和咸太妃的味道。深烘，按短萃 1:1 设计。"}],
+['17ft','17ft Ceiling Espresso','',['Caramel','Almond','Dried Cherry'],'焦糖、杏仁、樱桃干','dark','esp',1.1,13,'17ft-ceiling','e',{mk:2,mtip:'含罗布斯塔，几乎没有酸，油脂厚，很对摩卡壶的路子。',oe:'1:1',tip:'含罗布斯塔，几乎没有酸，油脂很厚。',about:"名字取自 Mint Plaza 老店的挑高天花板。照着传统意大利浓缩的路子做：拉丁美洲和东非的豆子，再加一点有机罗布斯塔，换来厚实的底子和很多油脂，几乎没有酸。创始人 James Freeman 说，当年那家店的出品很复杂，所以他想要一支讨喜、好做、打出来好看的意式。有机认证，官方比例 1:1。"}],
+['dandy','Dandy Espresso','',['Zesty','Eloquent','Refreshing'],'','medium','esp',2,13,'dandy-espresso','e',{mk:1,mtip:'中烘意式拼配，带柑橘的亮。摩卡壶做出来酸会比深烘明显，偏酸就磨细。',oe:'1:2',hue:['Citrus','Toffee','Brown Sugar'],tip:'袋子上印的是三个形容词。官网介绍说它有柑橘的明亮，底子是太妃糖和红糖。官方按长萃 1:2 设计，做成短萃酸会很尖。',about:"最早只在洛杉矶的门店供应，灵感就是那边常年的阳光。用拉丁美洲的水洗豆，中烘，柑橘的亮衬在太妃糖和红糖的甜上，不太深也不太亮。它在洛杉矶门店是按长萃做的，官方比例 1:2，为的是把清晰度和产地风味放在烘焙味前面。"}],
+['opa','Opascope Espresso','',['Juicy','Vibrant','Clean'],'','light','esp',1.1,13,'opascope','e',{mk:1,mtip:'浅烘意式豆，果酸明亮。摩卡壶能做，水一定用刚烧开的，磨细一点。',oe:'1:1',hue:['Apricot','Lemon Zest','Peach'],tip:'袋子上印的是三个形容词。官网介绍说它有杏、柠檬皮和桃子的味道。官方也写 1:1，但浅烘在 870 上做短萃容易酸，第一杯尖酸的话换成长萃。',about:"最早只在湾区卖，由奥克兰烘焙厂的一个小团队做出来。opascope 是一种放大精细画作的老工具，取这个名字是想把细小的风味放大给人喝到。浅烘，气泡感和热带水果，官方提到杏、柠檬皮和桃子，跟他们偏巧克力的几支意式正好相反。官方比例仍是短萃 1:1。"}],
+['wso','Ethiopia','Hambela METAD Natural',['Blueberry Jam','Honey','Lavender'],'蓝莓酱、蜂蜜、薰衣草','light','v60',2.5,16,'winter-single-origin','s',{mk:0,mtip:'浅烘日晒，卖点是花香和莓果，摩卡壶做容易只剩酸。想试就磨细、用开水，做完兑一倍热水。',ov:'22 g 配 350 g',tip:'今年的 Winter Single Origin。浅烘日晒，花香和莓果靠手冲最清楚。',about:"今年的冬季单品，10 盎司一袋：埃塞俄比亚 Hambela 产区，生产者 METAD，原生种，日晒。Blue Bottle 从 2014 年起向 METAD 采购，官方称这家家族企业很早就在做可追溯。烘得很浅，除了蓝莓酱、蜂蜜和薰衣草，还有核果和像茶一样的清爽。今年 Winter Blend 和 Winter Espresso 里的果味就来自它。"}],
+['yemen','Yemen','Al-Ofairi XI Kent Alchemy',['Macerated Cherries','Jasmine','Dark Chocolate'],'酒渍樱桃、茉莉、黑巧克力','light','v60',2.5,16.7,'yemen-al-ofairi-xi-kent-alchemy','s',{mk:0,mtip:'100 克卖 90 美元，别拿来练摩卡壶。',ov:'21 g 配 350 g',tip:'100 克卖 90 美元，先别拿来试意式。',about:"“Exceedingly Rare”系列的一支，100 克卖 90 美元。来自也门西部 Dhamar 高地 Bani Ofair 的小农，梯田海拔 1900 到 2100 米。品种是 Kent：1920 年代在印度被发现，祖上是 17 世纪末从也门带到印度的波旁。处理法是合作方 Qima Coffee 的“Alchemy”厌氧日晒：两次预发酵，再在高架床上慢慢晒大约 25 天。"}],
+['three','Three Africas','',['Golden Raisin','Winey Blueberry','Lemon Zest'],'金葡萄干、酒香蓝莓、柠檬皮','medium','v60',2,13,'three-africas','b',{mk:1,mtip:'中烘果味拼配。摩卡壶能做，做完兑一点热水，果味更清楚。',ov:'1:13',tip:'果味拼配，手冲优先。做意式按 1:2 也不错。',about:"给喜欢单品的人做的拼配：两支埃塞俄比亚（一支水洗、一支日晒）加一支中非豆，今年的中非部分来自卢旺达四个有机认证的水洗站。当初是为了和 Bella Donovan、Giant Steps 互补而做，烘到醇厚度够圆，又留得住莓果和柑橘。创始人 James Freeman 把它比作三个音一样响的三和弦。有机认证，做冷萃也好。"}],
+['bella','Bella Donovan','',['Raspberry','Chocolate','Molasses'],'覆盆子、巧克力、糖蜜','dark','v60',1.8,13,'bella-donovan','b',{mk:2,mtip:'深烘拼配，巧克力和莓果的底子。摩卡壶做出来厚，加奶很稳。',ov:'1:13',tip:'厚一点的日常手冲，加奶也稳。',about:"Blue Bottle 对经典 Moka-Java 的演绎。官网说 Moka-Java 是世界上第一款商业拼配：也门摩卡港带酒香的豆子，配上更有土味的爪哇豆。Bella Donovan 用一支日晒埃塞俄比亚在厚重的底子上添一点果味，深烘，巧克力打底、莓果酱提亮。有机认证，官方说它用滴滤机或加很多奶都撑得住。"}],
+['giant','Giant Steps','',['Cocoa','Toasted Marshmallow','Graham Cracker'],'可可、烤棉花糖、全麦饼干','dark','v60',1.6,13,'giant-steps','b',{mk:2,mtip:'深、厚、低酸，本来就怕水温高，所以水少加、火要小。',ov:'1:13',tip:'深、厚、低酸。水温别高，不然发苦。',about:"有机认证的深烘拼配，为想要浓郁、能配奶的人做的。烘得深，把巧克力的底子带出来，醇厚度高，加奶加奶油都压得住。名字来自 John Coltrane 的专辑《Giant Steps》。官方最推荐的喝法是法压加奶。"}],
+['kissa','Tokyo Kissa','',['Bittersweet Cocoa','Toasted Marshmallow','Vanilla'],'苦甜可可、烤棉花糖、香草','dark','v60',1.5,10,'tokyo-kissa','b',{mk:1,mtip:'豆单里最深的一支，官方手冲只用 82°C。摩卡壶温度高得多，很容易苦：水只加三分之二，火开到最小，一冒泡就离火。',x:1,vw:250,vt:82,ov:'1:10',rl:'喫茶店深烘',tip:'官方给了它一套专门的手冲参数：水温 82°C、比例 1:10，为的是不苦不涩。Niche 刻度比其他深烘再粗一格。',about:"Blue Bottle 最深的一支拼配，10 盎司一袋，页面上的烘焙度单独写作 Kissaten Roast。灵感是日本老式喫茶店的深烘：讲究选豆、自家烘焙、慢慢滤。用有机拉丁美洲豆加一支水洗埃塞俄比亚。官方特意把水温从 205°F 降到 180°F（约 82°C）、比例改成 1:10，为的是去掉苦和涩，冲出厚而顺的一杯。"}],
+['decaf','Night Light Decaf','',['Crème Brûlée','Vanilla','Key Lime'],'焦糖布丁、香草、青柠','medium','esp',1.1,13,'night-light-decaf','b',{mk:2,mtip:'门店用的低因意式豆，做摩卡壶和意式拼配一样处理。晚上想喝一小杯浓的可以用它。',d:1,oe:'1:1',vtip:'官方说它从意式到法压都能做，手冲时粉量给足会更甜更圆。',tip:'官网把它定位成门店的低因意式，按短萃 1:1 设计。低因豆出液通常偏快，所以刻度比同类细一格。',about:"Blue Bottle 门店里低因浓缩饮品的基底。有机认证，用不加化学溶剂的水处理法脱咖啡因。口感偏奶油、麦芽甜，没有尖锐的地方。官方说从意式到法压都能做，粉量给多一点会更甜更圆，做成意式配蒸奶很合适。"}],
+['guat','Guatemala','Antigua Vandaluz',['Brown Sugar','Plum','Rose'],'红糖、李子、玫瑰','medium','v60',2.2,16,'guatemala-antigua-josue-morales','s',{mk:1,mtip:'中烘单品，甜感好。摩卡壶做出来浓，花香会淡，兑点热水喝。',ov:'22 g 配 350 g',tip:'中烘单品，手冲甜感好，也适合当单品意式。',about:"危地马拉 Antigua 产区 Vandaluz 庄园的水洗批次，长在 Agua 火山的低坡上，品种是波旁、卡杜拉和卡杜艾。生产者 Josué Morales 和他在 Los Volcanes 的团队从 2012 年起就是 Blue Bottle 的伙伴，在当地带头做有机种植，还办堆肥项目和农法课程帮助周边小农。中烘，红糖和李子的甜，尾巴带一点花香。"}],
+['play','Playlist','',['Hazelnut','Orange Peel','Brown Sugar'],'榛子、橙皮、红糖','light','v60',2.3,13,'playlist','b',{mk:1,mtip:'浅烘里比较甜、比较稳的一支，摩卡壶可以试。偏酸就磨细。',ov:'1:13',tip:'浅烘里比较甜、比较稳的一支。',about:"名字指的是当年用双卡录音机一首首录出来的混音带。两支水洗豆单独喝都很张扬，拼在一起反而温和、甜，带一点亮和一点果味。James Freeman 的说法是：单品是第一小提琴，Playlist 是第二小提琴。浅烘。"}],
+['beta','Beta Blend','',['Candied Orange','Milk Chocolate','White Peach'],'糖渍橙、牛奶巧克力、白桃','light','v60',2.3,13,'beta-blend','b',{mk:0,mtip:'桃子和橙子的香气要靠手冲，摩卡壶做容易偏酸。',ov:'1:13',tip:'想要桃子和橙子的香气，就用热一点的水。',about:"一支试出来的拼配：不是先定好味道再找豆子，而是把量太少没法单独卖、又舍不得放过的当季单品拼在一起，再反复调整烘焙。所以它比其他拼配轻、透，带花香。官方说手冲是焦糖甜，冷萃是核果的亮。浅烘。"}],
+['viet','Vietnam','Quang Tri 96B Excelsa',['Lychee','Papaya','Stevia'],'荔枝、木瓜、甜叶菊','light','v60',2.5,16.7,'vietnam-excelsa','s',{mk:0,mtip:'Excelsa 种，官网已售罄。先用手冲认识它的味道，再考虑摩卡壶。',out:1,ov:'21 g 配 350 g',full:'Quang Tri 96B Excelsa Natural',tip:'官网已售罄。Excelsa 种，跟阿拉比卡不一样，第一杯先少做一点。',about:"“Exceedingly Rare”系列，100 克装，官网目前售罄。它不是阿拉比卡，而是 Excelsa 种，产量不到全球咖啡的 1%。产自越南广治省，海拔约 600 米；这些大树长在围篱边或零散成片，不在咖啡园里，当地叫 cà phê mít（菠萝蜜咖啡）。生产者 96B 是胡志明市的烘焙商，2017 年起专攻这个树种。这一批做了 120 小时厌氧发酵，再慢晒 30 天。"}]
 ].map(a=>({id:a[0],name:a[1],sub:a[2],en:a[3],zh:a[4],roast:a[5],best:a[6],er:a[7],vr:a[8],url:a[9],cat:a[10],...a[11]}));
 
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
@@ -233,11 +244,14 @@ const fmt=x=>Number.isInteger(x)?''+x:x.toFixed(1),mmss=s=>Math.floor(s/60)+':'+
 const tone=b=>TONE[b.cat]||TONE[b.best==='esp'?'e':'s'];
 const notes=b=>(b.en||(Array.isArray(b.notes)?b.notes:String(b.notes||'').split(SPLIT))).map(s=>String(s).trim()).filter(Boolean).slice(0,3);
 
-let S={m:'esp',base:{esp:15,v60:40},shift:{},log:[],mine:[],long:{},dose:{},shelf:{}};
+let S={m:'esp',base:{esp:15,v60:40,moka:25},pot:{dose:16,water:150},shift:{},log:[],mine:[],long:{},dose:{},shelf:{}};
 try{const o=JSON.parse(localStorage.getItem('doudan')||'null');if(o&&typeof o==='object')S={...S,...o}}catch(e){}
 for(const k of['shift','long','dose','shelf'])if(!S[k]||typeof S[k]!=='object')S[k]={};
 if(!S.base||typeof S.base.esp!=='number'||typeof S.base.v60!=='number')S.base={esp:15,v60:40};
-if(!Array.isArray(S.log))S.log=[];if(!Array.isArray(S.mine))S.mine=[];if(S.m!=='v60')S.m='esp';
+if(typeof S.base.moka!=='number')S.base.moka=25;
+// the moka pot itself: grams of medium-roast coffee that fill its funnel level, grams of water up to the lower edge of its valve
+if(!S.pot||typeof S.pot.dose!=='number'||typeof S.pot.water!=='number')S.pot={dose:16,water:150};
+if(!Array.isArray(S.log))S.log=[];if(!Array.isArray(S.mine))S.mine=[];if(!['esp','v60','moka'].includes(S.m))S.m='esp';
 const save=()=>{try{localStorage.setItem('doudan',JSON.stringify(S))}catch(e){}};
 const all=()=>[...S.mine.map(b=>({sub:'',...b})),...B];
 const onShelf=b=>b.id in S.shelf?!!S.shelf[b.id]:!!b.own;
@@ -270,13 +284,25 @@ function rec(b,m){
     return{k,m,sh,dose,r,out:Math.round(dose*r),dial:Math.max(0,S.base.esp+ro-(short?2:0)+sh),lo:short?28:25,hi:short?38:30,short,canLong,long,
       tv:b.x?'−1°C':{dark:'±0°C',medium:'+1°C',light:'+2°C'}[b.roast],tk:b.x?'f':{dark:'p',medium:'1',light:'2'}[b.roast],off:!long&&b.oe};
   }
+  if(m==='moka'){
+    // The funnel is always filled level, so the dose follows the bean: a darker roast is lighter for the same volume.
+    // Water goes in boiling. Dark roasts get a boiler three quarters full (two thirds for the darkest), so the brew starts earlier and cooler.
+    const fr=b.x?2/3:b.roast==='dark'?.75:1,W=Math.round(S.pot.water*fr/5)*5,dose=S.dose[k]||S.pot.dose+{dark:-1,medium:0,light:1}[b.roast];
+    // y: what ends up in the top, estimated: the grounds keep a little under twice their weight and some water stays in the boiler
+    return{k,m,sh,dose,r:W/dose,out:W,fr,y:Math.max(20,Math.round((W-1.8*dose-10)/5)*5),dial:Math.max(0,S.base.moka+ro*2+sh),lo:90,hi:210,tv:'开水'};
+  }
   // vw: water target when the official guide is not 350 g; vt: official water temperature; single origins follow the official 205°F guide
   const W=b.vw||350,dose=S.dose[k]||Math.round(W/b.vr),out=Math.round(dose*b.vr/5)*5,q=x=>Math.round(x/W*out/5)*5;
   return{k,m,sh,dose,r:b.vr,out,dial:Math.max(0,S.base.v60+ro*2+sh),lo:150,hi:210,tv:(b.vt||(b.cat==='s'?96:b.x?90:{dark:91,medium:93,light:96}[b.roast]))+'°C',off:b.ov,
     p:b.vw?[[0,'闷蒸',q(50)],[40,'第一段',q(150)],[70,'最后一段',out]]:[[0,'闷蒸',q(50)],[40,'第一段',q(150)],[70,'第二段',q(250)],[100,'最后一段',out]]};
 }
-const fit=(b,m)=>b.best===m?(m==='esp'?'意式首选':'手冲首选'):m==='esp'?(b.roast==='light'?'做意式难调':'也能做意式'):'也能手冲';
-const seg=()=>`<div class="seg" role="group" aria-label="冲煮方式"><button data-m="esp" aria-pressed="${S.m==='esp'}">意式</button><button data-m="v60" aria-pressed="${S.m==='v60'}">手冲</button></div>`;
+// how well a bean suits the moka pot, 2 to 0: set per bean, otherwise guessed from what it was roasted for
+const mk=b=>typeof b.mk==='number'?b.mk:b.best==='esp'?(b.roast==='light'?1:2):{dark:2,medium:1,light:0}[b.roast];
+const isTop=(b,m)=>m==='moka'?mk(b)===2:b.best===m;
+const fit=(b,m)=>m==='moka'?['更适合手冲','也能做摩卡壶','摩卡壶首选'][mk(b)]:b.best===m?(m==='esp'?'意式首选':'手冲首选'):m==='esp'?(b.roast==='light'?'做意式难调':'也能做意式'):'也能手冲';
+const MT={dark:'深烘在摩卡壶里容易苦：水少加一些，火小一点，一冒泡就离火。',medium:'中烘做摩卡壶比较均衡。偏酸就磨细，偏苦就磨粗。',light:'浅烘在摩卡壶里容易酸。水要用刚烧开的，磨细一点；还是酸的话，这支留给手冲。'};
+const MSRC='做法按 Blue Bottle 的摩卡壶教程：粉槽装平不压，水加到泄压阀，听到嘶嘶声离火。用开水是 Blue Bottle 博客的做法，壶厂说明书写的是常温水。刻度范围来自 Niche 官网。官网没有按豆子给摩卡壶参数，适不适合、时间和出液量是这里估的。';
+const seg=()=>`<div class="seg tri" role="group" aria-label="冲煮方式">${[['esp','意式'],['v60','手冲'],['moka','摩卡壶']].map(([m,t])=>`<button data-m="${m}" aria-pressed="${S.m===m}">${t}</button>`).join('')}</div>`;
 const name=b=>`${esc(b.name)}${b.sub?`<small>${esc(b.sub)}</small>`:''}`;
 
 function shrink(root){
@@ -287,17 +313,27 @@ function shrink(root){
 }
 
 function home(){
-  const d=new Date(),e=S.m==='esp',L=all().sort((a,b)=>(b.best===S.m)-(a.best===S.m)),on=L.filter(onShelf),off=L.filter(b=>!onShelf(b));
-  const card=b=>{const r=rec(b,S.m),f=fit(b,S.m);return`<button class="card" data-id="${esc(b.id)}">${pic(b,'ph')}<span class="tx"><b class="nm">${name(b)}</b><span class="tn">${notes(b).map(esc).join('<br>')}</span><span class="rx"><i>${r.dose}<span class="arw"></span>${r.out} g</i><i>刻度 ${fmt(r.dial)}</i><em${b.best===S.m?' class="tag"':''}>${f}</em></span></span></button>`};
+  const d=new Date(),rank=b=>S.m==='moka'?mk(b):+(b.best===S.m),L=all().sort((a,b)=>rank(b)-rank(a)),on=L.filter(onShelf),off=L.filter(b=>!onShelf(b));
+  const card=b=>{const r=rec(b,S.m),f=fit(b,S.m);return`<button class="card" data-id="${esc(b.id)}">${pic(b,'ph')}<span class="tx"><b class="nm">${name(b)}</b><span class="tn">${notes(b).map(esc).join('<br>')}</span><span class="rx"><i>${r.dose}<span class="arw"></span>${r.out} g</i><i>刻度 ${fmt(r.dial)}</i><em${isTop(b,S.m)?' class="tag"':''}>${f}</em></span></span></button>`};
   const row=b=>{const r=rec(b,S.m);return`<button class="row" data-id="${esc(b.id)}">${pic(b,'sw')}<span><b class="nm">${name(b)}</b><span class="tn">${notes(b).map(esc).join(', ')}</span></span><span class="nums"><i>${r.dose}<span class="arw"></span>${r.out} g</i><small>刻度 ${fmt(r.dial)}</small><small>${fit(b,S.m)}</small></span></button>`};
-  $('home').innerHTML=`<header class="top"><h1>豆单</h1>${seg()}<p>星期${'日一二三四五六'[d.getDay()]}，${e?'用 870 + Niche 做意式':'用 V60 手冲'}</p></header>
+  $('home').innerHTML=`<header class="top"><h1>豆单</h1>${seg()}<p>星期${'日一二三四五六'[d.getDay()]}，${{esp:'用 870 + Niche 做意式',v60:'用 V60 手冲',moka:'用摩卡壶 + Niche'}[S.m]}</p></header>
 <h2 class="lbl">架上<span>${on.length} 支</span></h2>${on.length?on.map(card).join(''):'<p class="empty">架上是空的。从下面挑一支，在它的页面最下面点“放到架上”。</p>'}
 <h2 class="lbl" style="margin-top:20px">其他<span>${off.length} 支</span></h2><div style="padding-top:4px">${off.map(row).join('')}</div>
-<div style="margin-top:16px"><button class="lnk" id="goadd">加一支新豆子</button><button class="lnk" id="goset">校准这台 Niche</button></div>
-<p class="fine">豆单和每支豆子的介绍取自 Blue Bottle 美国官网，2026 年 12 月 25 日读取；介绍是转述，不会自动更新。袋子是这个工具自己画的插图，三条线的颜色对应三个风味，不是官方包装。这是个人工具，与 Blue Bottle 无关。</p>`;
+<div style="margin-top:16px"><button class="lnk" id="goadd">加一支新豆子</button><button class="lnk" id="goset">校准 Niche 和摩卡壶</button></div>
+<p class="fine">豆单和每支豆子的介绍取自 Blue Bottle 美国官网，2026 年 12 月 25 日读取；介绍是转述，不会自动更新。袋子是这个工具自己画的插图，三条线的颜色对应三个风味，不是官方包装。摩卡壶的做法取自 Blue Bottle 的摩卡壶教程、Bialetti 的说明书和 Niche 官网，2026 年 12 月 27 日读取。这是个人工具，与 Blue Bottle 无关。</p>`;
 }
 
 function steps(r){
+  if(r.m==='moka'){
+    const less=r.fr<1;
+    return[`烧一壶水。称 ${r.dose} g 豆子，Niche 拨到 ${fmt(r.dial)}，磨出来像细砂糖：比意式粗，比手冲细。`,
+      less?`开水倒进底座，只加到${r.fr<.7?'三分之二':'四分之三'}，大约 ${r.out} g。深烘少加水，出液早、温度低一些，不容易苦。`:`开水倒进底座，加到泄压阀下沿，大约 ${r.out} g。不要没过阀。`,
+      '放上粉槽，把粉装满，轻轻抹平，不要压。装不满就再磨一点。粉槽边沿擦干净。','底座很烫，垫着毛巾把上壶拧紧。',
+      `放到炉子上，${less?'小火':'中小火'}，火苗不要超出壶底。同时点下面的“开始冲煮”。`,
+      '可以掀开盖子看着。咖啡应该慢慢流出来；往外喷就合上盖子，把火关小。',
+      '颜色变浅、开始嘶嘶冒泡时马上离火，按停。从上火算起通常 1 分半到 3 分半。',
+      `底座在冷水下冲几秒，让它停下来。搅一下再倒，大约能倒出 ${r.y} g。`];
+  }
   if(r.m==='esp'){
     const adv='关机，按住 PROGRAM 再按 POWER，响一声后 5 秒内';
     const temp={p:`水温用默认，不用调。以前调过的话：${adv}再按一次 PROGRAM。`,'1':`水温调到默认 +1°C：${adv}按 1 CUP，响两声就设好了。`,'2':`水温调到默认 +2°C：${adv}按 2 CUP，响两声就设好了。`,f:`水温调到默认 −1°C：${adv}按 FILTER SIZE，响两声就设好了。`}[r.tk];
@@ -308,32 +344,32 @@ function steps(r){
 function strip(v,zone){
   const a=Math.max(0,Math.floor(v)-20),z=Math.floor(v)+20;let h='';
   for(let t=a;t<=z;t++)h+=`<u${t%5?'':' class="m"'} style="left:${t*UNIT}px"></u>`+(t%5?'':`<s style="left:${t*UNIT}px">${t}</s>`);
-  return h+(zone?`<u class="z" style="left:${10*UNIT}px;width:${10*UNIT+1}px"></u>`:'');
+  return h+(zone?`<u class="z" style="left:${zone[0]*UNIT}px;width:${(zone[1]-zone[0])*UNIT+1}px"></u>`:'');
 }
 function bean(){
-  const b=cur,m=S.m,r=rec(b,m),e=m==='esp',n=(''+r.dose).length+(''+r.out).length,f=fit(b,m);
+  const b=cur,m=S.m,r=rec(b,m),e=m==='esp',k=m==='moka',n=(''+r.dose).length+(''+r.out).length,f=fit(b,m);
   const fs=n<=4?'min(84px,22vw)':n===5?'min(72px,19vw)':'min(62px,16vw)';
-  const src=(r.off?`比例来自官网产品页（${r.off}）。`:e&&r.long?'长萃不是官方做法，比例按烘焙度推算。':!e&&b.cat==='s'?'比例来自官网单品手冲教程（22 g 配 350 g）。':!e&&b.vr===13&&b.url?'比例来自官网拼配手冲教程（27 g 配 350 g）。':'官网没给这支的比例，这里按烘焙度推算。')+(e?'水温以 870 出厂设定为基准。':b.vw?'水温和分段来自官网给这支的专门教程。':'水温和分段来自官网手冲教程。');
-  const tip=(b.zh?`风味是${b.zh}。`:'')+(!e&&b.best==='esp'?b.vtip||'这支是按意式设计的，手冲也能做。'+(b.roast==='dark'?'味道会偏厚，水温别高。':''):(b.tip||'参数按你填的烘焙度推算，先做一杯再调。'));
+  const src=k?MSRC+(r.fr<1?'深烘少加水是 James Hoffmann 的做法。':''):(r.off?`比例来自官网产品页（${r.off}）。`:e&&r.long?'长萃不是官方做法，比例按烘焙度推算。':!e&&b.cat==='s'?'比例来自官网单品手冲教程（22 g 配 350 g）。':!e&&b.vr===13&&b.url?'比例来自官网拼配手冲教程（27 g 配 350 g）。':'官网没给这支的比例，这里按烘焙度推算。')+(e?'水温以 870 出厂设定为基准。':b.vw?'水温和分段来自官网给这支的专门教程。':'水温和分段来自官网手冲教程。');
+  const tip=(b.zh?`风味是${b.zh}。`:'')+(k?b.mtip||MT[b.roast]:!e&&b.best==='esp'?b.vtip||'这支是按意式设计的，手冲也能做。'+(b.roast==='dark'?'味道会偏厚，水温别高。':''):(b.tip||'参数按你填的烘焙度推算，先做一杯再调。'));
   const logs=S.log.filter(l=>l.k===r.k).slice(0,5),mine=T.k===r.k,ph=photo(b);
   $('bean').innerHTML=`<div class="bar"><button class="back" data-back>豆单</button>${seg()}</div>
-<header class="head">${pic(b,'hp')}<div><h1 class="nm">${esc(b.name)}${b.sub?`<small>${esc(b.full||b.sub)}</small>`:''}</h1><p class="tn">${notes(b).map(esc).join('<br>')}</p><p class="meta"><span${b.best===m?' class="tag"':''}>${f}</span><span>${b.rl||R[b.roast]}</span></p></div></header>
+<header class="head">${pic(b,'hp')}<div><h1 class="nm">${esc(b.name)}${b.sub?`<small>${esc(b.full||b.sub)}</small>`:''}</h1><p class="tn">${notes(b).map(esc).join('<br>')}</p><p class="meta"><span${isTop(b,m)?' class="tag"':''}>${f}</span><span>${b.rl||R[b.roast]}</span></p></div></header>
 ${b.about?`<button class="about" id="about" aria-expanded="${ab===b.id}"><span class="ab">${esc(b.about)}</span>${ab===b.id?`<small>${esc(b.from||FROM)}</small>`:''}<i>${ab===b.id?'收起':'展开介绍'}</i></button>`:''}
 <section class="rcp"><div class="io" style="--fs:${fs}"><b>${r.dose}</b><span class="arw"></span><b>${r.out}</b><em>克粉</em><em></em><em>${e?'克咖啡液':'克水'}</em></div>
-<dl class="read"><div><dt>Niche 刻度</dt><dd>${fmt(r.dial)}</dd></div><div><dt>${e?'水温，比默认':'水温'}</dt><dd>${r.tv}</dd></div><div><dt>${e?'时间，秒':'时间'}</dt><dd>${e?r.lo+'–'+r.hi:'2:30–3:30'}</dd></div></dl></section>
+<dl class="read"><div><dt>Niche 刻度</dt><dd>${fmt(r.dial)}</dd></div><div><dt>${e?'水温，比默认':k?'底座的水':'水温'}</dt><dd>${r.tv}</dd></div><div><dt>${e?'时间，秒':k?'大约能倒出':'时间'}</dt><dd>${e?r.lo+'–'+r.hi:k?r.y+' g':'2:30–3:30'}</dd></div></dl></section>
 ${r.canLong?`<div class="adj"><span>做法</span><div class="seg"><button data-long="" aria-pressed="${!r.long}">短萃${b.oe?'，官方':''}</button><button data-long="1" aria-pressed="${!!r.long}">长萃</button></div></div>`:''}
-<div class="adj"><span>粉量</span><div class="stp"><button data-d="-1" aria-label="减一克">−</button><b>${r.dose} g</b><button data-d="1" aria-label="加一克">+</button></div></div>
+<div class="adj"><span>粉量${k?'<small>粉槽装平多少就填多少</small>':''}</span><div class="stp"><button data-d="-1" aria-label="减一克">−</button><b>${r.dose} g</b><button data-d="1" aria-label="加一克">+</button></div></div>
 <div class="tip"><p>${esc(tip)}</p><small>${src}</small></div>
 <section class="sec" id="grind"><h2>研磨</h2>
 <div class="dw"><button class="nb l" data-n="-1" data-l="细" aria-label="细一格">−</button><button class="nb r" data-n="1" data-l="粗" aria-label="粗一格">+</button>
-<div class="dial"><div class="v">${fmt(r.dial)}</div><i class="hand"></i><div class="strip" id="strip" style="transform:translateX(${-r.dial*UNIT}px)">${strip(r.dial,e)}</div></div></div>
-<small>${r.sh?`比初始值${r.sh>0?'粗':'细'}了 ${fmt(Math.abs(r.sh))} 格。`:'喝完说一声偏酸还是偏苦，刻度会跟着动。'}${e?'尺子上加粗的一段是 Niche 官方给的意式范围，10 到 20。':''}</small></section>
+<div class="dial"><div class="v">${fmt(r.dial)}</div><i class="hand"></i><div class="strip" id="strip" style="transform:translateX(${-r.dial*UNIT}px)">${strip(r.dial,e?[10,20]:k?[20,30]:0)}</div></div></div>
+<small>${r.sh?`比初始值${r.sh>0?'粗':'细'}了 ${fmt(Math.abs(r.sh))} 格。`:'喝完说一声偏酸还是偏苦，刻度会跟着动。'}${e?'尺子上加粗的一段是 Niche 官方给的意式范围，10 到 20。':k?'尺子上加粗的一段是 Niche 官方给的摩卡壶范围，20 到 30。':''}</small></section>
 <section class="sec"><h2>步骤</h2><ol class="steps">${steps(r).map(s=>`<li>${s}</li>`).join('')}</ol>
-${e?'':`<div class="pours">${r.p.map(p=>`<span>${mmss(p[0])}</span><span>${p[1]}，倒到</span><b>${p[2]} g</b>`).join('')}</div>`}</section>
+${m!=='v60'?'':`<div class="pours">${r.p.map(p=>`<span>${mmss(p[0])}</span><span>${p[1]}，倒到</span><b>${p[2]} g</b>`).join('')}</div>`}</section>
 <section class="sec"><h2>这杯怎么样</h2><div class="taste"><button data-t="sour">偏酸、薄</button><button data-t="ok">正好</button><button data-t="bitter">偏苦、涩</button></div>
 <p class="msg" id="msg" role="status">${esc(flash)}</p>
-${logs.map(l=>`<div class="log"><span>${esc(l.d)}</span><span>${l.dose} g 出 ${l.out} g，刻度 ${fmt(+l.dial)}${l.s?'，'+(e?l.s+' 秒':mmss(l.s)):''}</span><span>${esc(l.t)}</span></div>`).join('')}</section>
-<div class="more">${r.sh?'<button data-t="reset">刻度恢复初始值</button>':''}<button id="shelf">${onShelf(b)?'从架上拿下':'放到架上'}</button>${WEB?`<button id="addpic">${ph?'换一张照片':'换成自己的照片'}</button>`:''}${ph?'<button id="rmpic">去掉照片，用回插图</button>':''}${pnote?`<p class="msg" role="status">${esc(pnote)}</p>`:''}<button id="goset">校准这台 Niche</button>${b.url?`<a href="${U+b.url}" target="_blank" rel="noopener">打开官网产品页</a>`:''}${b.mine?'<button id="del">删掉这支豆子</button>':''}</div>
+${logs.map(l=>`<div class="log"><span>${esc(l.d)}</span><span>${l.dose} g ${e?'出':'配'} ${l.out} g，刻度 ${fmt(+l.dial)}${l.s?'，'+(e?l.s+' 秒':mmss(l.s)):''}</span><span>${esc(l.t)}</span></div>`).join('')}</section>
+<div class="more">${r.sh?'<button data-t="reset">刻度恢复初始值</button>':''}<button id="shelf">${onShelf(b)?'从架上拿下':'放到架上'}</button>${WEB?`<button id="addpic">${ph?'换一张照片':'换成自己的照片'}</button>`:''}${ph?'<button id="rmpic">去掉照片，用回插图</button>':''}${pnote?`<p class="msg" role="status">${esc(pnote)}</p>`:''}<button id="goset">校准 Niche 和摩卡壶</button>${b.url?`<a href="${U+b.url}" target="_blank" rel="noopener">打开官网产品页</a>`:''}${b.mine?'<button id="del">删掉这支豆子</button>':''}</div>
 <div class="cta"><button class="go" id="cta">${T.run&&mine?'回到冲煮，已经 '+mmss(T.el):T.done&&mine&&!T.msg?'回到刚才那杯':'开始冲煮'}</button></div>`;
   flash='';pnote='';shrink($('bean'));
   const sp=$('strip');
@@ -343,6 +379,14 @@ ${logs.map(l=>`<div class="log"><span>${esc(l.d)}</span><span>${l.dose} g 出 ${
 
 function live(r,el){
   const e=r.m==='esp';
+  if(r.m==='moka'){
+    const t=mmss(Math.max(0,el));
+    if(el<0)return{lab:'准备好了',num:t,unit:'',hint:'壶放上炉子的同时，点下面的开始。'};
+    if(el<45)return{lab:'加热中',num:t,unit:'',hint:`${r.fr<1?'小火':'中小火'}，火苗不要超出壶底。`};
+    if(el<=r.hi)return{lab:'等它出液',num:t,unit:'',hint:'咖啡慢慢流出来才对，往外喷就把火关小。颜色变浅、嘶嘶冒泡时离火，按停。'};
+    if(el<=360)return{lab:'偏久了',num:t,unit:'',hint:'还没出液就把火开大一点。已经在出，颜色变浅就离火。'};
+    return{lab:'太久了',num:t,unit:'',hint:'先关火，等壶凉了再拧开。下次磨粗一点，或者火开大一点。'};
+  }
   if(el<0)return{lab:e?'准备好了':'闷蒸，先倒到',num:e?0:r.p[0][2],unit:e?'秒':'g',hint:e?'按住 2 CUP 的同时，点下面的开始。':'开始倒第一圈水的同时，点下面的开始。'};
   if(e){
     const s=Math.floor(el);
@@ -359,22 +403,24 @@ function live(r,el){
 }
 function verdict(r,s){
   const e=r.m==='esp',f=x=>e?x+' 秒':mmss(x);
+  // the moka window is only what is usual: stoves differ too much for a target
+  if(r.m==='moka')return s<r.lo?`比通常快 ${f(r.lo-s)}`:s>r.hi?`比通常慢 ${f(s-r.hi)}`:`在通常的 ${f(r.lo)} 到 ${f(r.hi)} 之内`;
   return s<r.lo?`比目标快 ${f(r.lo-s)}`:s>r.hi?`比目标慢 ${f(s-r.hi)}`:`在目标 ${f(r.lo)} 到 ${f(r.hi)} 之内`;
 }
 function scale(r){
-  const e=r.m==='esp',max=e?Math.max(45,r.hi+7):225,pc=x=>(x/max*100).toFixed(2)+'%';
-  const tk=e?[[0,'0'],[8,'8'],[r.lo,r.lo],[r.hi,r.hi+' 秒']]:[...r.p.map(p=>[p[0],mmss(p[0]),p[2]]),[150,'2:30'],[210,'3:30']];
+  const e=r.m==='esp',k=r.m==='moka',max=e?Math.max(45,r.hi+7):k?300:225,pc=x=>(x/max*100).toFixed(2)+'%';
+  const tk=e?[[0,'0'],[8,'8'],[r.lo,r.lo],[r.hi,r.hi+' 秒']]:k?[[0,'0:00'],[r.lo,mmss(r.lo)],[r.hi,mmss(r.hi)]]:[...r.p.map(p=>[p[0],mmss(p[0]),p[2]]),[150,'2:30'],[210,'3:30']];
   return`<div class="scale" id="sc" data-max="${max}"><i class="zone" style="left:${pc(r.lo)};width:${pc(r.hi-r.lo)}"></i>${e?`<i class="pre" style="width:${pc(8)}"></i>`:''}<i class="track"></i>${tk.map((t,i)=>`<i class="tk${i?'':' f'}" style="left:${pc(t[0])}"><span>${t[1]}</span>${t[2]?`<em>${t[2]}</em>`:''}</i>`).join('')}<i class="hand"></i></div>`;
 }
 const resetT=k=>{clearInterval(tm);tm=null;T={k:k||'',t0:0,run:false,el:0,done:false,msg:''}};
 function brew(){
-  const b=cur,r=rec(b,S.m),e=r.m==='esp',t=tone(b),el=$('brew');
+  const b=cur,r=rec(b,S.m),e=r.m==='esp',k=r.m==='moka',t=tone(b),el=$('brew');
   if(T.k!==r.k)resetT(r.k);
   el.style.background=t[0];el.style.color=t[1];el.style.setProperty('--bb',t[1]);el.style.setProperty('--bt',t[0]);
-  const btn=T.run?['停止',e?`秤到 ${r.out} g 时按`:'滴完时按']:T.done?(T.msg?['完成','']:['重来','不记这杯，重新计时']):['开始',e?'和 2 CUP 一起按':'和第一圈水一起倒'];
+  const btn=T.run?[k?'离火了':'停止',e?`秤到 ${r.out} g 时按`:k?'颜色变浅、嘶嘶响时按':'滴完时按']:T.done?(T.msg?['完成','']:['重来','不记这杯，重新计时']):['开始',e?'和 2 CUP 一起按':k?'壶放上火的同时按':'和第一圈水一起倒'];
   el.innerHTML=`<div class="bt"><button class="x" data-back aria-label="关闭"></button><span class="nm">${esc(b.name)}</span></div>
 <div class="bm"><p class="bl" id="bl"></p><div class="big"><span id="bn"></span><small id="bu"></small></div>${T.done?`<p class="bl">${verdict(r,Math.round(T.el))}</p>`:''}</div>
-<div class="bb">${T.done?(T.msg?`<p class="bh">${esc(T.msg)}</p>`:'<p class="bl" style="margin-bottom:12px">这杯怎么样？</p><div class="taste"><button data-t="sour">偏酸、薄</button><button data-t="ok">正好</button><button data-t="bitter">偏苦、涩</button></div>'):`<p class="bh" id="bh"></p>${scale(r)}<p class="bl">${e?`目标 ${r.out} g，${r.lo} 到 ${r.hi} 秒`:'已经过了 <span class="be" id="be">0:00</span>'}</p>`}</div>
+<div class="bb">${T.done?(T.msg?`<p class="bh">${esc(T.msg)}</p>`:'<p class="bl" style="margin-bottom:12px">这杯怎么样？</p><div class="taste"><button data-t="sour">偏酸、薄</button><button data-t="ok">正好</button><button data-t="bitter">偏苦、涩</button></div>'):`<p class="bh" id="bh"></p>${scale(r)}<p class="bl">${e?`目标 ${r.out} g，${r.lo} 到 ${r.hi} 秒`:k?`通常 ${mmss(r.lo)} 到 ${mmss(r.hi)}，以颜色和声音为准`:'已经过了 <span class="be" id="be">0:00</span>'}</p>`}</div>
 <div class="bf"><button class="go" id="bgo">${btn[0]}</button><p class="bs">${btn[1]}</p></div>`;
   if(T.done){$('bl').textContent='用时';$('bn').textContent=e?Math.round(T.el):mmss(T.el);$('bu').textContent=e?'秒':''}
   else draw(r);
@@ -402,23 +448,25 @@ function bgo(){
   else{T.t0=Date.now();T.el=0;T.run=true;tm=setInterval(tick,200);brew()}
 }
 function taste(t){
-  const r=rec(cur,S.m),e=r.m==='esp',st=e?1:3;
+  const r=rec(cur,S.m),e=r.m==='esp',k=r.m==='moka',st=e?1:k?2:3;
   if(t==='reset'){anim={k:r.k,from:r.dial};delete S.shift[r.k];save();flash='刻度已恢复初始值。';keep(bean);return}
   const s=T.done&&T.k===r.k?Math.round(T.el):0,fast=s&&s<r.lo,slow=s&&s>r.hi,u=e?'秒数':'时间';let ch=0,msg;
   if(t==='ok')msg='记下了。下次还用这个刻度。';
+  else if(k&&t==='sour'&&slow)msg='时间已经偏长还酸，多半是水不够热。底座要用刚烧开的水，刻度先不动。';
+  else if(k&&t==='bitter'&&fast)msg='出得很快却苦，多半是火太大。刻度先不动：火关小，一听到嘶嘶声就离火冲冷水。';
   else if(t==='sour'&&slow)msg='时间已经偏长还酸，多半是粉没布匀或水温低。刻度先不动，重新布粉再试。';
   else if(t==='bitter'&&fast)msg=e?'时间偏短却苦，先别磨粗。水温降 1°C，再看看有没有喷溅。':'时间偏短却苦，先别磨粗。水温降 2°C 再试。';
   else{ch=t==='sour'?-st:st;if(r.dial+ch<0)ch=-r.dial;msg=t==='sour'?(fast?u+'偏短，':'')+`下次磨细 ${st} 格`:(slow?u+'偏长，':'')+`下次磨粗 ${st} 格`}
   const d=new Date();
   S.log.unshift({k:r.k,d:`${d.getMonth()+1}月${d.getDate()}日`,dose:r.dose,out:r.out,dial:r.dial,s,t:{ok:'正好',sour:'偏酸',bitter:'偏苦'}[t]});
   if(S.log.length>200)S.log.length=200;
-  if(ch){anim={k:r.k,from:r.dial};S.shift[r.k]=(S.shift[r.k]||0)+ch;msg+=`，刻度从 ${fmt(r.dial)} 改成 ${fmt(r.dial+ch)}。`}
+  if(ch){anim={k:r.k,from:r.dial};S.shift[r.k]=(S.shift[r.k]||0)+ch;msg+=`，刻度从 ${fmt(r.dial)} 改成 ${fmt(r.dial+ch)}。${k&&ch>0?'离火也再早一点。':''}`}
   else if(t!=='ok'&&!/。$/.test(msg))msg+='。';
   save();
   if(view==='brew'&&T.done){T.msg=msg;brew()}else{flash=msg;keep(bean)}
 }
 function addf(){for(const[g,k]of[['a-roast','roast'],['a-kind','kind']])for(const x of $(g).children)x.setAttribute('aria-pressed',x.dataset.v===A[k])}
-const setf=()=>{$('s-esp').textContent=fmt(S.base.esp);$('s-v60').textContent=fmt(S.base.v60)};
+const setf=()=>{for(const m of['esp','v60','moka'])$('s-'+m).textContent=fmt(S.base[m]);$('s-pd').textContent=S.pot.dose+' g';$('s-pw').textContent=S.pot.water+' g'};
 const keep=f=>{const y=scrollY;f();scrollTo(0,y)};
 
 function show(v){
@@ -436,10 +484,11 @@ document.addEventListener('click',ev=>{
   else if(d.id){cur=all().find(b=>b.id===d.id)||null;if(cur)go('bean')}
   else if('back'in d){history.state&&history.state.v&&history.state.v!=='home'?history.back():show('home')}
   else if('long'in d){S.long[cur.id]=d.long?1:0;save();keep(bean)}
-  else if(d.d){const r=rec(cur,S.m),lim=S.m==='esp'?[16,19]:[10,35];S.dose[r.k]=Math.max(lim[0],Math.min(lim[1],r.dose+ +d.d));save();keep(bean)}
+  else if(d.d){const r=rec(cur,S.m),lim=S.m==='esp'?[16,19]:S.m==='moka'?[6,40]:[10,35],v=Math.max(lim[0],Math.min(lim[1],r.dose+ +d.d));delete S.dose[r.k];if(rec(cur,S.m).dose!==v)S.dose[r.k]=v;save();keep(bean)}
   else if(d.n){const r=rec(cur,S.m),nv=Math.max(0,r.dial+ +d.n);if(nv!==r.dial){anim={k:r.k,from:r.dial};S.shift[r.k]=(S.shift[r.k]||0)+nv-r.dial;save();keep(bean)}}
   else if(d.t)taste(d.t);
   else if(d.b){S.base[d.b]=Math.max(0,Math.min(d.b==='esp'?40:90,S.base[d.b]+ +d.s));save();setf()}
+  else if(d.p){const lim=d.p==='dose'?[6,40]:[40,600];S.pot[d.p]=Math.max(lim[0],Math.min(lim[1],S.pot[d.p]+ +d.s));save();setf()}
   else if(d.v){A[x.parentNode.id==='a-roast'?'roast':'kind']=d.v;addf()}
   else if(x.id==='cta')go('brew');
   else if(x.id==='bgo')bgo();

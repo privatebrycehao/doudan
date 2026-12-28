@@ -1,4 +1,4 @@
-"""Prints every bean's recipe in both modes, so the numbers can be read against the official pages,
+"""Prints every bean's recipe in all three modes, so the numbers can be read against the official pages,
 and checks the introduction block and the three-pour Tokyo Kissa brew."""
 import sys, os, pathlib, tempfile
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -12,7 +12,7 @@ with P() as p:
     g.goto(PAGE);g.wait_for_timeout(300)
     print('home esp first cards',[x.split('\n')[0] for x in g.locator('.card').all_inner_texts()])
     ids=['hayes','wblend','elsal','relam','wesp','17ft','dandy','opa','wso','yemen','three','bella','giant','kissa','decaf','guat','play','beta','viet']
-    for m in ('esp','v60'):
+    for m in ('esp','v60','moka'):
         g.click(f'#home [data-m={m}]')
         for i in ids:
             g.click(f'[data-id="{i}"]');g.wait_for_timeout(60)
@@ -20,6 +20,7 @@ with P() as p:
             ab=g.locator('#about').count();fit=g.inner_text('.meta').replace('\n',' ')
             print(m,i.ljust(6),io,'|',rd,'|',fit,'| about',ab,'|',src[:40])
             if m=='v60' and i in('kissa','hayes'):print('   pours',g.inner_text('.pours').replace('\n',' '),'| step4',g.locator('.steps li').nth(3).inner_text()[:26])
+            if m=='moka' and i in('hayes','kissa','wso'):print('   steps 2/5/8',' / '.join(g.locator('.steps li').nth(n).inner_text() for n in (1,4,7)))
             g.go_back();g.wait_for_timeout(40)
     g.click('#home [data-m=esp]');g.click('[data-id=hayes]');h0=g.evaluate("document.querySelector('.about .ab').getBoundingClientRect().height")
     g.screenshot(path='s_about0.png');g.click('#about');g.wait_for_timeout(100);h1=g.evaluate("document.querySelector('.about .ab').getBoundingClientRect().height")

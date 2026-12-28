@@ -22,7 +22,7 @@ for mark, path in fonts.items():
 (ROOT / 'dist' / 'index.html').write_bytes(page.encode('utf-8'))
 
 # ---- the hosted copy: same page, plus manifest, icons and an offline fallback ----
-HEAD = '''<meta name="description" content="豆单：Blue Bottle 咖啡豆在 Breville 870 加 Niche、或者 V60 上的冲煮参数。个人工具，与 Blue Bottle 无关。">
+HEAD = '''<meta name="description" content="豆单：Blue Bottle 咖啡豆在 Breville 870 加 Niche、V60 和摩卡壶上的冲煮参数。个人工具，与 Blue Bottle 无关。">
 <meta name="robots" content="noindex">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
@@ -48,7 +48,7 @@ docs.mkdir(exist_ok=True)
 (docs / 'icon-maskable-512.png').write_bytes(icon(512, full=True))
 (docs / 'manifest.webmanifest').write_text(json.dumps({
     'name': '豆单', 'short_name': '豆单',
-    'description': 'Blue Bottle 咖啡豆的冲煮参数：Breville 870 配 Niche，或者 V60 手冲。个人工具，与 Blue Bottle 无关。',
+    'description': 'Blue Bottle 咖啡豆的冲煮参数：Breville 870 配 Niche、V60 手冲、摩卡壶。个人工具，与 Blue Bottle 无关。',
     'lang': 'zh-CN', 'start_url': './', 'scope': './', 'display': 'standalone',
     'background_color': '#f5f5f0', 'theme_color': '#f5f5f0',
     'icons': [{'src': 'icon-192.png', 'sizes': '192x192', 'type': 'image/png'},

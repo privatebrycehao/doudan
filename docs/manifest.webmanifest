@@ -1,7 +1,7 @@
 {
   "name": "豆单",
   "short_name": "豆单",
-  "description": "Blue Bottle 咖啡豆的冲煮参数：Breville 870 配 Niche，或者 V60 手冲。个人工具，与 Blue Bottle 无关。",
+  "description": "Blue Bottle 咖啡豆的冲煮参数：Breville 870 配 Niche、V60 手冲、摩卡壶。个人工具，与 Blue Bottle 无关。",
   "lang": "zh-CN",
   "start_url": "./",
   "scope": "./",

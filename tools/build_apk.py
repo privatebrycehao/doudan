@@ -7,7 +7,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SRC = str(ROOT / 'dist' / 'index.html')          # written by tools/make.py
 KEYDIR = os.environ.get('DOUDAN_KEYDIR', str(ROOT / 'signing'))   # holds key.pem and cert.pem; never committed
 OUT = str(ROOT / 'docs' / 'doudan.apk')
-VERSION = (5, '3.2')
+VERSION = (6, '3.3')
 BAR = 0xFFF5F5F0  # status and navigation bar colour: the page's off-white
 
 # ---------- string pool / arsc / axml ----------
